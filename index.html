@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Jisna ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+h1 {
+    font-size: 2.5em;
+    animation: fadeIn 2s ease-in-out;
+}
+
+button {
+    padding: 15px 30px;
+    margin: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.yes {
+    background: #ff2e63;
+    color: white;
+}
+
+.no {
+    background: #555;
+    color: white;
+}
+
+.hidden {
+    display: none;
+}
+
+#message {
+    font-size: 2em;
+    margin-top: 20px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+#lyrics {
+    margin-top: 20px;
+    font-size: 1.2em;
+    white-space: pre-line;
+    min-height: 60px;
+}
+
+.signature {
+    margin-top: 30px;
+    font-size: 1.3em;
+    font-style: italic;
+}
+
+/* Flower petals */
+.flower {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Audio -->
+<audio id="song" loop>
+    <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Monplaisir/Once_Upon_a_Time/Monplaisir_-_01_-_Once_Upon_a_Time.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="heartbeat" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_5c3e5c0c7d.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="start">
+    <h1>Hey Jisna 💕</h1>
+    <p>Do you love me? 🥺</p>
+    <button class="yes" onclick="sayYes()">Yes ❤️</button>
+    <button class="no">No 🙃</button>
+</div>
+
+<div class="container hidden" id="love">
+    <div id="message">Happy Valentine’s Day<br>my Jissuuuuutaaa 💖</div>
+    <div id="lyrics"></div>
+    <div class="signature">Forever yours – Arun ❤️</div>
+</div>
+
+<script>
+// Flowers
+function createFlower() {
+    const flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 8000);
+}
+setInterval(createFlower, 300);
+
+// Fade-in music
+const song = document.getElementById("song");
+const heartbeat = document.getElementById("heartbeat");
+song.volume = 0;
+heartbeat.volume = 0.4;
+
+function fadeInMusic() {
+    let v = 0;
+    song.play();
+    heartbeat.play();
+    const fade = setInterval(() => {
+        if (v < 0.8) {
+            v += 0.02;
+            song.volume = v;
+        } else {
+            clearInterval(fade);
+        }
+    }, 200);
+}
+
+// Yes button
+function sayYes() {
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("love").classList.remove("hidden");
+    fadeInMusic();
+    typeLyrics();
+}
+
+// Lyrics typing
+const text = "നീ എന്റെ ജീവിതത്തിലെ\nഎറ്റവും മനോഹരമായ അനുഭവം ആണ്...\n\nഎന്റെ ഹൃദയം\nനിനക്കായി മാത്രം ❤️";
+let i = 0;
+
+function typeLyrics() {
+    if (i < text.length) {
+        document.getElementById("lyrics").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeLyrics, 100);
+    }
+}
+</script>
+
+</body>
+</html>
